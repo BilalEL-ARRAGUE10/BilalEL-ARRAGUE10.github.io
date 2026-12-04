@@ -1,0 +1,471 @@
+:root {
+  /* Control Panel Theming - Light Mode (Default Variables) */
+  --panel-bg: rgba(255, 255, 255, 0.96);
+  --panel-text-color: #333333;
+  --panel-text-heading: #1f2937;
+  --panel-text-subtle: #6b7280;
+  --panel-border: rgba(0, 0, 0, 0.1);
+  --panel-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  --panel-heading-shadow: none;
+  --slider-track-bg: #d1d5db;
+  --slider-track-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.15);
+  --slider-thumb-color: #1f2937;
+  --slider-thumb-border: 2px solid #ffffff;
+  --slider-thumb-shadow: 0 0 0 2px rgba(0, 0, 0, 0.2), 0 3px 8px rgba(0, 0, 0, 0.35);
+  --slider-ring-color: rgba(0, 0, 0, 0.15);
+  --btn-lang-bg: rgba(0, 0, 0, 0.06);
+  --btn-lang-text: #333333;
+  --btn-lang-active-bg: #1f2937;
+  --btn-lang-active-text: #ffffff;
+
+  --madera: #5A3A22;
+  --madera-clara: #8B5E3C;
+  --cal: #E9DCC6;
+  --sombra: #2B2B2B;
+  --sol: #F6C667;
+  --nogal: #2E1F14;
+  --cal-clara: #F5EDE0;
+  --error: #7A2E1C;
+  --tenue: #CDBB9C;
+  --f-titulo: "El Messiri", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --f-texto: "Tajawal", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --resorte: cubic-bezier(.32, .72, 0, 1);
+  color-scheme: light;
+}
+
+/* Control Panel Theming - Dark Mode Palette (.dark-theme on <body>) */
+body.dark-theme,
+:root.dark-theme,
+body.dark-mode,
+:root[data-theme="dark"] body {
+  --panel-bg: rgba(20, 15, 11, 0.96);
+  --panel-text-color: #f1f1f1;
+  --panel-text-heading: #f6c667;
+  --panel-text-subtle: rgba(241, 241, 241, 0.7);
+  --panel-border: rgba(246, 198, 103, 0.25);
+  --panel-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+  --panel-heading-shadow: 0 0 14px rgba(246, 198, 103, 0.4);
+  --slider-track-bg: rgba(255, 255, 255, 0.2);
+  --slider-track-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.5);
+  --slider-thumb-color: radial-gradient(circle at 36% 32%, #ffffff 0%, #fff6d6 25%, #f6c667 65%, #c98f2e 100%);
+  --slider-thumb-border: 0;
+  --slider-thumb-shadow: 0 0 0 3px #0e0b09, 0 0 18px 5px rgba(246, 198, 103, 0.75);
+  --slider-ring-color: rgba(255, 255, 255, 0.3);
+  --btn-lang-bg: rgba(20, 14, 10, 0.85);
+  --btn-lang-text: #f1f1f1;
+  --btn-lang-active-bg: #f6c667;
+  --btn-lang-active-text: #0e0b09;
+
+  --madera: #DEB887;
+  --madera-clara: #C49A6C;
+  --cal: #181411;
+  --sombra: #EDE3D5;
+  --sol: #F6C667;
+  --nogal: #0E0B09;
+  --cal-clara: #241E1A;
+  --error: #E57373;
+  --tenue: #B09F8C;
+  color-scheme: dark;
+}
+
+*, ::before, ::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: #181411;
+  color: var(--sombra);
+  font-family: var(--f-texto);
+  font-size: 18px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--sol);
+  outline-offset: 3px;
+}
+
+button, input, select {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  font: inherit;
+}
+
+/* Main Container - Fullscreen */
+.hotel {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+/* Fullscreen Room Animation */
+.escena {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #3b2a1d;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+  contain: layout style paint;
+  z-index: 1;
+}
+
+.escena canvas,
+.escena .respaldo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.escena canvas {
+  opacity: 0;
+}
+
+.con-webgl .escena canvas {
+  opacity: 1;
+}
+
+.con-webgl .escena .respaldo {
+  visibility: hidden;
+}
+
+.respaldo .r-luz {
+  transform-box: view-box;
+}
+
+/* Floating Overlay Control Panel - Right Side Vertical Layout */
+.reloj {
+  position: absolute;
+  right: 2rem;
+  top: 50%;
+  left: auto;
+  transform: translateY(-50%);
+  width: auto;
+  min-width: 140px;
+  max-width: 200px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 14px 16px;
+  color: var(--panel-text-color);
+  background: var(--panel-bg);
+  border-radius: 20px;
+  border: 1px solid var(--panel-border);
+  box-shadow: var(--panel-shadow);
+  contain: layout style paint;
+  text-align: center;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.reloj__cabeza {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+}
+
+.reloj__info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.reloj label {
+  font: 700 0.8rem/1.2 var(--f-texto);
+  color: var(--panel-text-color);
+  opacity: 0.85;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin: 0;
+  text-align: center;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.reloj__hora {
+  margin: 2px 0 0;
+  font: 600 2rem/1.1 var(--f-titulo);
+  color: var(--panel-text-heading);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  text-shadow: var(--panel-heading-shadow);
+  text-align: center;
+  transition: background-color 0.3s ease, color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.reloj__cuerpo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  gap: 10px;
+}
+
+.riel {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.riel__extremo {
+  font-size: 0.78rem;
+  color: var(--panel-text-subtle);
+  white-space: nowrap;
+  text-align: center;
+  line-height: 1.2;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.riel__vara {
+  position: relative;
+  width: 44px;
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.riel__anillos {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 180px;
+  height: 18px;
+  margin: 0;
+  transform: translate(-50%, -50%) rotate(-90deg);
+  transform-origin: center center;
+  pointer-events: none;
+}
+
+.riel__anillos i {
+  position: absolute;
+  top: 0;
+  width: 3px;
+  height: 18px;
+  margin-left: -1.5px;
+  border-radius: 2px;
+  background: var(--slider-ring-color);
+  box-shadow: 1px 0 0 rgba(0, 0, 0, 0.15);
+  transition: background-color 0.3s ease;
+}
+
+.riel__ahora {
+  display: none;
+}
+
+.riel input[type=range] {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 180px;
+  height: 44px;
+  margin: 0;
+  transform: translate(-50%, -50%) rotate(-90deg);
+  transform-origin: center center;
+  background: 0 0;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  z-index: 2;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.riel input[type=range]:focus-visible {
+  outline: 3px solid var(--panel-text-heading);
+  outline-offset: 2px;
+  border-radius: 14px;
+}
+
+.riel input[type=range]::-webkit-slider-runnable-track {
+  height: 12px;
+  border-radius: 6px;
+  background: var(--slider-track-bg);
+  box-shadow: var(--slider-track-shadow);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.riel input[type=range]::-moz-range-track {
+  height: 12px;
+  border-radius: 6px;
+  background: var(--slider-track-bg);
+  box-shadow: var(--slider-track-shadow);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.riel input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 32px;
+  height: 32px;
+  margin-top: -10px;
+  border-radius: 50%;
+  border: var(--slider-thumb-border);
+  background: var(--slider-thumb-color);
+  box-shadow: var(--slider-thumb-shadow);
+  transition: transform .15s var(--resorte), background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.riel input[type=range]::-moz-range-thumb {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: var(--slider-thumb-border);
+  background: var(--slider-thumb-color);
+  box-shadow: var(--slider-thumb-shadow);
+  transition: transform .15s var(--resorte), background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.riel input[type=range]:hover::-webkit-slider-thumb {
+  transform: scale(1.08);
+}
+
+.riel input[type=range]:active::-webkit-slider-thumb {
+  transform: scale(.95);
+}
+
+.reloj__pie {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-top: 2px;
+  width: 100%;
+  text-align: center;
+}
+
+.reloj__dato,
+.reloj__ahora {
+  margin: 0;
+  font-size: 0.76rem;
+  line-height: 1.3;
+  color: var(--panel-text-subtle);
+  text-align: center;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.reloj__dato {
+  color: var(--panel-text-color);
+}
+
+/* Language Switcher */
+.idioma {
+  flex: none;
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  background: var(--btn-lang-bg);
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.idioma button {
+  min-width: 36px;
+  min-height: 28px;
+  padding: 0 .4em;
+  font: 700 .78rem/1 var(--f-texto);
+  letter-spacing: .08em;
+  color: var(--btn-lang-text);
+  background: 0 0;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.idioma button:hover {
+  background: rgba(128, 128, 128, 0.15);
+}
+
+.idioma button[aria-pressed=true] {
+  color: var(--btn-lang-active-text);
+  background: var(--btn-lang-active-bg);
+  cursor: default;
+}
+
+.idioma button:focus-visible {
+  outline: 2px solid var(--panel-text-heading);
+  outline-offset: 2px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+  .reloj {
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%) scale(0.9);
+    transform-origin: right center;
+    padding: 14px 10px;
+    gap: 8px;
+    max-width: 170px;
+  }
+  .reloj__cabeza {
+    flex-direction: column;
+    align-items: center;
+  }
+  .reloj__hora {
+    font-size: 1.7rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .reloj {
+    right: 0.5rem;
+    transform: translateY(-50%) scale(0.8);
+    transform-origin: right center;
+  }
+  .reloj__dato,
+  .reloj__ahora {
+    font-size: 0.72rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn, .idioma button, .escena canvas, .riel input[type=range]::-webkit-slider-thumb {
+    transition: none;
+  }
+}
+
+/* When embedded in an iframe as a background animation */
+:root.in-iframe #aa-vista-previa,
+:root.in-iframe .reserva {
+  display: none !important;
+}

@@ -1,0 +1,17 @@
+{
+  "name": "lattice-and-lime",
+  "version": "1.0.0",
+  "description": "Lattice & Lime · Boutique hotel in historic Cairo",
+  "main": "index.html",
+  "scripts": {
+    "build": "node build.js"
+  },
+  "keywords": [
+    "mashrabiya",
+    "boutique-hotel",
+    "webgl2",
+    "cairo"
+  ],
+  "author": "Lattice & Lime",
+  "license": "ISC"
+}
