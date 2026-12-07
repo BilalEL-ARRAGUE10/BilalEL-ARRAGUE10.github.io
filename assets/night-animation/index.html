@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600&amp;family=Tajawal:wght@400;500;700&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -42,30 +42,21 @@
   <p class="sr-only" id="escena-desc" data-i18n="escenaDesc">3D view from inside the Street room: an enclosed wooden bay with a turned-wood lattice. Sunlight passes through it and casts its pattern on the floor and walls for the time you choose.</p>
 
   <div class="reloj" id="reloj">
-    <div class="reloj__cabeza">
-      <div class="reloj__info">
-        <label for="hora" data-i18n="relojEtiqueta">Set the time</label>
-        <p class="reloj__hora" id="hora-texto" aria-hidden="true">1:00&nbsp;PM</p>
-      </div>
-      <div class="idioma" role="group" aria-label="Language" data-i18n-attr="aria-label:idiomaGrupo" translate="no">
-        <button type="button" lang="fr" aria-label="Français" aria-pressed="false" data-lang="fr">FR</button>
-        <button type="button" lang="en" aria-label="English" aria-pressed="true" data-lang="en">EN</button>
-      </div>
-    </div>
-    <div class="reloj__cuerpo">
-      <div class="riel">
-        <span class="riel__extremo" id="extremo-sale">Sunrise 6:20&nbsp;AM</span>
-        <div class="riel__vara">
-          <div class="riel__anillos" id="anillos" aria-hidden="true"><i style="left: 7.576%;"></i><i style="left: 16.667%;"></i><i style="left: 25.758%;"></i><i style="left: 34.848%;"></i><i style="left: 43.939%;"></i><i style="left: 53.03%;"></i><i style="left: 62.121%;"></i><i style="left: 71.212%;"></i><i style="left: 80.303%;"></i><i style="left: 89.394%;"></i><i style="left: 98.485%;"></i></div>
-          <input id="hora" type="range" min="370" max="1380" step="5" value="780" aria-describedby="hora-dato" aria-valuetext="1:00&nbsp;PM, sun in southwest">
-          <span class="riel__ahora" id="riel-ahora" hidden=""></span>
-        </div>
-        <span class="riel__extremo" id="extremo-pone">Sunset 5:00&nbsp;PM</span>
-      </div>
-      <div class="reloj__pie">
-        <p class="reloj__dato" id="hora-dato">Sun 30° up in the southwest · light reaches 4.7&nbsp;m into the room</p>
-        <p class="reloj__ahora" id="ahora">Now in Cairo: 1:27&nbsp;AM</p>
-      </div>
+    <span class="reloj__hora" id="hora-texto" aria-hidden="true">1:00&nbsp;PM</span>
+    <div
+      class="riel__slider"
+      id="hora"
+      role="slider"
+      tabindex="0"
+      aria-label="Heure de la scène"
+      aria-orientation="vertical"
+      aria-valuemin="370"
+      aria-valuemax="1380"
+      aria-valuenow="780"
+      aria-valuetext="1:00 PM"
+    >
+      <div class="riel__track" aria-hidden="true"></div>
+      <div class="riel__thumb" id="hora-thumb" aria-hidden="true"></div>
     </div>
   </div>
 </main>
